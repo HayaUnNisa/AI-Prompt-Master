@@ -5,6 +5,8 @@ import { seriesDays, isUnlocked, formatUnlock, unlockDate } from '../data/series
 import { useSeriesProgress } from '../hooks/useSeriesProgress'
 import DayGrid from '../components/series/DayGrid'
 import Countdown from '../components/series/Countdown'
+import StepGuide from '../components/series/StepGuide'
+import { seriesGuides } from '../data/seriesGuides'
 
 export default function SeriesDayPage() {
   const { day: param } = useParams()
@@ -28,6 +30,7 @@ export default function SeriesDayPage() {
   const prev = seriesDays.find((x) => x.day === d.day - 1)
   const next = seriesDays.find((x) => x.day === d.day + 1)
   const tried = progress[d.day] === 'tried'
+  const guide = seriesGuides[d.day]
 
   if (!unlocked) {
     return (
@@ -69,6 +72,20 @@ export default function SeriesDayPage() {
           </div>
         </header>
 
+        {/* From the Reel */}
+        <a
+          href="#steps"
+          className="group flex items-center justify-between gap-4 mt-8 mb-2 px-5 py-4 rounded-xl bg-lavender border border-border-bright hover:border-accent transition-colors"
+        >
+          <span className="text-[14.5px] text-ink">
+            <span className="font-medium">Came from the Reel?</span>{' '}
+            <span className="text-ink-2">Here’s everything we couldn’t fit in 60 seconds — every step, with examples and prompts.</span>
+          </span>
+          <span className="shrink-0 inline-flex items-center gap-1 text-[13.5px] text-accent-dark group-hover:text-accent">
+            Jump to the steps <ArrowRight size={14} />
+          </span>
+        </a>
+
         {/* Facts row */}
         <dl className="grid grid-cols-2 lg:grid-cols-4 border-b border-border">
           {[
@@ -91,15 +108,22 @@ export default function SeriesDayPage() {
               {d.summary}
             </p>
 
-            <h2 className="font-display text-3xl text-ink mt-14 mb-6">How to start</h2>
-            <ol className="space-y-0 border-t border-border">
-              {d.steps.map((s, i) => (
-                <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 border-b border-border">
-                  <span className="font-display text-2xl text-accent leading-none pt-0.5">{i + 1}</span>
-                  <span className="text-[16px] leading-relaxed text-ink-2">{s}</span>
-                </li>
-              ))}
-            </ol>
+            <div id="steps" className="scroll-mt-28 mt-14 mb-6 flex items-baseline justify-between gap-4">
+              <h2 className="font-display text-3xl text-ink">The full steps</h2>
+              {guide && <span className="text-[12px] text-ink-muted">{guide.length} steps · with examples and prompts</span>}
+            </div>
+            {guide ? (
+              <StepGuide steps={guide} />
+            ) : (
+              <ol className="space-y-0 border-t border-border">
+                {d.steps.map((s, i) => (
+                  <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5 border-b border-border">
+                    <span className="font-display text-2xl text-accent leading-none pt-0.5">{i + 1}</span>
+                    <span className="text-[16px] leading-relaxed text-ink-2">{s}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             <div className="mt-12 rounded-2xl bg-ink text-cream p-7 sm:p-8">
               <p className="text-[11px] uppercase tracking-[0.14em] text-accent-light mb-3">The honest part</p>
