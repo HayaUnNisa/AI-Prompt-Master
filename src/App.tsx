@@ -17,6 +17,7 @@ import ContactPage from './pages/ContactPage'
 import FAQPage from './pages/FAQPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsPage from './pages/TermsPage'
+import CookiePolicyPage from './pages/CookiePolicyPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ChatbotWidget from './components/chatbot/ChatbotWidget'
 import MyLearningPage from './pages/MyLearningPage'
@@ -60,6 +61,7 @@ function App() {
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/cookie-policy" element={<CookiePolicyPage />} />
 
             <Route
               path="/my-learning"

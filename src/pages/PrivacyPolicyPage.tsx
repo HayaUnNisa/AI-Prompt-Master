@@ -1,89 +1,126 @@
-import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import LegalPage, { CONTACT_EMAIL } from '../components/legal/LegalPage'
 
-const sections = [
-  {
-    title: 'Information We Collect',
-    content: `When you visit Prompt Master, we may collect certain information automatically, including your browser type, device type, pages visited, and approximate location based on IP address. This data is collected through standard analytics tools to help us understand how visitors use the site.
-
-If you sign up for our newsletter or fill out a contact form, we collect the personal information you provide, such as your name and email address. When you purchase an ebook, payment is processed by a third-party payment provider and we do not store your financial details.`,
-  },
-  {
-    title: 'How We Use Your Information',
-    content: `We use the information we collect to operate and improve the website, respond to your messages, send newsletters if you have opted in, process purchases, and understand how our content is being used. We do not sell your personal information to third parties.
-
-Email addresses collected through our newsletter form are used solely for sending educational content updates and product announcements. You may unsubscribe at any time using the link included in every email.`,
-  },
-  {
-    title: 'Cookies',
-    content: `We use cookies and similar tracking technologies to enhance your experience on the site. Essential cookies are required for the site to function correctly. Analytics cookies help us understand site traffic and behavior. You may disable cookies in your browser settings, though this may affect certain features of the site.
-
-We do not use advertising cookies or share cookie data with advertising networks.`,
-  },
-  {
-    title: 'Third-Party Services',
-    content: `We use third-party services including analytics platforms and payment processors. These services have their own privacy policies which govern their handling of your data. We do not control third-party services and encourage you to review their policies independently.
-
-Aicadmia is not affiliated with OpenAI, Anthropic, Google, Microsoft, or any other AI company mentioned on this site.`,
-  },
-  {
-    title: 'Data Retention',
-    content: `We retain personal data only as long as necessary for the purposes described in this policy. Newsletter subscriber data is retained until you unsubscribe. Contact form submissions may be retained for up to 12 months for reference purposes. Analytics data is typically retained in aggregated, anonymized form.`,
-  },
-  {
-    title: 'Your Rights',
-    content: `You have the right to request access to, correction of, or deletion of your personal data. To make a request, contact us at hello@hayaunnisa.com. We will respond within a reasonable timeframe. If you are located in the European Economic Area or the United Kingdom, you may have additional rights under applicable data protection law.`,
-  },
-  {
-    title: 'Children',
-    content: `Aicadmia is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a child, please contact us so we can remove it promptly.`,
-  },
-  {
-    title: 'Changes to This Policy',
-    content: `We may update this Privacy Policy from time to time. When we do, we will revise the date at the bottom of this page. We encourage you to review this policy periodically. Continued use of the site after changes are posted constitutes your acceptance of the updated policy.`,
-  },
-  {
-    title: 'Contact',
-    content: `If you have questions about this Privacy Policy or how we handle your data, please contact us at hello@hayaunnisa.com. We are committed to resolving any concerns you may have.`,
-  },
-]
+const mail = (
+  <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-dark underline underline-offset-2">
+    {CONTACT_EMAIL}
+  </a>
+)
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="pt-24 pb-20">
-      <div className="container-wide section-padding">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto"
-        >
-          <div className="mb-10">
-            <span className="tag-badge tag-purple mb-4 inline-block">Legal</span>
-            <h1 className="font-display text-4xl font-bold text-white mb-4">Privacy Policy</h1>
-            <p className="text-slate-400">Last updated: January 2025</p>
-          </div>
-
-          <div className="glass-card p-6 mb-10 border-cyan-500/20">
-            <p className="text-slate-300 leading-relaxed">
-              This Privacy Policy explains how Aicadmia collects, uses, and protects your personal information when you use this website. We are committed to protecting your privacy and handling your data with care and transparency.
+    <LegalPage
+      docTitle="Privacy policy"
+      title="Privacy policy"
+      intro={
+        <p>
+          This policy explains what information Aicadmia collects when you use the website, why, and what you can do about it.
+          Aicadmia offers free courses, a prompt library, ebooks and the 30-day series. We collect as little as we can.
+        </p>
+      }
+      sections={[
+        {
+          title: 'Information you give us',
+          body: (
+            <>
+              <p>
+                <span className="text-ink">Account:</span> if you create an account, we receive your name, email address and
+                sign-in details through our sign-in provider, Clerk.
+              </p>
+              <p>
+                <span className="text-ink">Contact form:</span> when you send us a message, we receive your name, email, subject
+                and message through Formspree, which delivers it to our inbox.
+              </p>
+              <p>
+                <span className="text-ink">Newsletter:</span> if you enter your email in the newsletter box, we use it only to
+                send you the newsletter.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: 'Information stored in your browser',
+          body: (
+            <p>
+              Your 30-day series progress, course quiz progress, certificate name and completion dates are saved in your own
+              browser so the features work. We don’t receive this information. Clearing your browser data removes it.
             </p>
-          </div>
-
-          <div className="space-y-8">
-            {sections.map((section, i) => (
-              <motion.div
-                key={section.title}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <h2 className="font-display text-xl font-semibold text-white mb-3">{section.title}</h2>
-                <div className="text-slate-400 leading-relaxed whitespace-pre-line">{section.content}</div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </div>
+          ),
+        },
+        {
+          title: 'Analytics and advertising',
+          body: (
+            <>
+              <p>
+                Only if you agree in the cookie banner, we use Vercel Analytics to count page visits anonymously, and Monetag to show
+                a small advertisement that keeps the site free. Monetag and its partners may collect technical information such
+                as your IP address, device and browser type to choose and measure ads, under their own privacy policies.
+              </p>
+              <p>
+                See the <Link to="/cookie-policy" className="text-accent-dark underline underline-offset-2">cookie policy</Link>{' '}
+                for details and to change your choice.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: 'How we use information',
+          body: (
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>To run your account and keep you signed in</li>
+              <li>To reply to your messages</li>
+              <li>To send the newsletter, if you subscribed</li>
+              <li>To understand which pages are useful and improve them</li>
+              <li>To show ads, if you allowed advertising</li>
+            </ul>
+          ),
+        },
+        {
+          title: 'What we don’t do',
+          body: <p>We don’t sell your personal information, and we don’t send you marketing emails you didn’t sign up for.</p>,
+        },
+        {
+          title: 'Services we rely on',
+          body: (
+            <p>
+              Vercel (hosting and analytics), Clerk (accounts and sign-in), Formspree (contact form) and Monetag (advertising). These
+              companies process data on our behalf or under their own policies, and may store it in other countries.
+            </p>
+          ),
+        },
+        {
+          title: 'How long we keep it',
+          body: (
+            <p>
+              Account information is kept while your account exists. Messages are kept as long as needed to answer them. You can
+              ask us to delete your account and related information at any time.
+            </p>
+          ),
+        },
+        {
+          title: 'Your choices and rights',
+          body: (
+            <p>
+              You can ask to see, correct or delete the personal information we hold about you, and you can withdraw consent for
+              analytics or advertising at any time through “Cookie settings” at the bottom of every page. To make a request, email{' '}
+              {mail}.
+            </p>
+          ),
+        },
+        {
+          title: 'Children',
+          body: (
+            <p>
+              Aicadmia isn’t aimed at children under 13, and we don’t knowingly collect their personal information. If you
+              believe a child has given us information, contact us and we’ll delete it.
+            </p>
+          ),
+        },
+        {
+          title: 'Changes to this policy',
+          body: <p>If we change this policy, we’ll update it on this page and change the date at the top.</p>,
+        },
+      ]}
+    />
   )
 }

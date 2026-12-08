@@ -1,97 +1,105 @@
-import { motion } from 'framer-motion'
-
-const sections = [
-  {
-    title: 'Acceptance of Terms',
-    content: `By accessing or using Prompt Master, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please do not use the website. These terms apply to all visitors, users, and anyone who accesses or uses the service.`,
-  },
-  {
-    title: 'Educational Content',
-    content: `The content provided on Aicadmia, including courses, blog posts, prompt templates, and guides, is intended for educational purposes only. While we strive to keep information accurate and up to date, the field of AI changes rapidly and some content may become outdated.
-
-We do not guarantee any specific outcome from applying the techniques taught on this platform. Results depend on your effort, the tools you use, and the context in which you apply the techniques.`,
-  },
-  {
-    title: 'Intellectual Property',
-    content: `All content on Aicadmia, including text, graphics, course materials, and prompt templates, is the property of Aicadmia and is protected by applicable intellectual property laws.
-
-Free content on the site may be used for personal learning purposes. You may not reproduce, distribute, or sell any content from this site without explicit written permission. Ebook content purchased through the site is licensed for personal use only and may not be resold or redistributed.`,
-  },
-  {
-    title: 'Ebook Purchases',
-    content: `Ebook purchases are final. We offer a 7-day refund policy if you are not satisfied with your purchase, provided you have not accessed more than 20% of the content. To request a refund, contact us at hello@hayaunnisa.com with your order details.
-
-All ebooks are delivered digitally. Once downloaded, we cannot prevent access to the content, which is why our refund policy is limited to early-access situations.`,
-  },
-  {
-    title: 'User Conduct',
-    content: `You agree not to use the site in any way that violates applicable laws, infringes on the rights of others, or interferes with the operation of the site. You may not attempt to gain unauthorized access to any part of the site or its related systems.
-
-You may not use content from this site to build competing educational products without written permission.`,
-  },
-  {
-    title: 'Third-Party Links',
-    content: `The site may contain links to third-party websites, including links to AI tools and platforms. These links are provided for convenience and do not constitute endorsement of those services. We have no control over the content or privacy practices of third-party sites and are not responsible for any harm that may result from accessing them.`,
-  },
-  {
-    title: 'Disclaimer of Warranties',
-    content: `Aicadmia is provided "as is" without warranties of any kind. We do not warrant that the site will be error-free, uninterrupted, or free of harmful components. We do not make any warranties about the accuracy, completeness, or suitability of the content for any particular purpose.`,
-  },
-  {
-    title: 'Limitation of Liability',
-    content: `To the maximum extent permitted by law, Aicadmia shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use of or inability to use the site or its content. Our total liability for any claim arising from the use of this site shall not exceed the amount you paid for any ebook purchase in the preceding 12 months.`,
-  },
-  {
-    title: 'Changes to Terms',
-    content: `We reserve the right to modify these Terms and Conditions at any time. Changes will be posted on this page with an updated date. Your continued use of the site after any changes constitutes acceptance of the revised terms.`,
-  },
-  {
-    title: 'Governing Law',
-    content: `These terms are governed by and construed in accordance with applicable law. Any disputes arising from these terms or your use of the site will be resolved through good-faith negotiation where possible.`,
-  },
-  {
-    title: 'Contact',
-    content: `If you have questions about these Terms and Conditions, please contact us at hello@hayaunnisa.com.`,
-  },
-]
+import { Link } from 'react-router-dom'
+import LegalPage, { CONTACT_EMAIL } from '../components/legal/LegalPage'
 
 export default function TermsPage() {
   return (
-    <div className="pt-24 pb-20">
-      <div className="container-wide section-padding">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto"
-        >
-          <div className="mb-10">
-            <span className="tag-badge tag-purple mb-4 inline-block">Legal</span>
-            <h1 className="font-display text-4xl font-bold text-white mb-4">Terms and Conditions</h1>
-            <p className="text-slate-400">Last updated: January 2025</p>
-          </div>
-
-          <div className="glass-card p-6 mb-10 border-purple-500/20">
-            <p className="text-slate-300 leading-relaxed">
-              Please read these Terms and Conditions carefully before using Aicadmia. They set out your rights and responsibilities as a user of this website and its content.
+    <LegalPage
+      docTitle="Terms of use"
+      title="Terms of use"
+      intro={
+        <p>
+          These terms apply to everyone who uses Aicadmia. By using the site, you agree to them. If you don’t agree, please don’t
+          use the site.
+        </p>
+      }
+      sections={[
+        {
+          title: 'Educational content',
+          body: (
+            <>
+              <p>
+                Courses, guides, ebooks, prompts and the 30-day series are for education only. AI tools change quickly, so some
+                information may become outdated.
+              </p>
+              <p>
+                The 30-day series describes ways people earn with AI. It isn’t financial, legal or business advice, and we can’t
+                promise any result or income. What you earn depends on your effort, skills, market and circumstances. Always check
+                the rules of any platform you use.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: 'Using our content',
+          body: (
+            <>
+              <p>
+                You may use the prompts in your own work, including commercial projects. You may download the free ebooks for your
+                own use.
+              </p>
+              <p>
+                You may not copy, resell or republish the courses, ebooks, series or articles as your own, in whole or in large
+                part, without written permission.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: 'Accounts and certificates',
+          body: (
+            <p>
+              You’re responsible for keeping your account secure. Course certificates confirm that a course was completed on this
+              site; they aren’t an accredited qualification. Please enter your real name on certificates.
             </p>
-          </div>
-
-          <div className="space-y-8">
-            {sections.map((section, i) => (
-              <motion.div
-                key={section.title}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <h2 className="font-display text-xl font-semibold text-white mb-3">{section.title}</h2>
-                <p className="text-slate-400 leading-relaxed">{section.content}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </div>
+          ),
+        },
+        {
+          title: 'Advertising and links',
+          body: (
+            <p>
+              Aicadmia is free and supported by advertising (shown only if you allow it — see the{' '}
+              <Link to="/cookie-policy" className="text-accent-dark underline underline-offset-2">cookie policy</Link>). The site
+              links to third-party tools and websites. We don’t control them and aren’t responsible for their content, prices or
+              practices. Some links may in future be affiliate links; if so, we’ll say so on the page.
+            </p>
+          ),
+        },
+        {
+          title: 'Acceptable use',
+          body: (
+            <p>
+              Don’t use the site to break the law, harm others, spam, or try to access parts of the site or its systems you’re not
+              allowed to.
+            </p>
+          ),
+        },
+        {
+          title: 'No warranty and limited liability',
+          body: (
+            <p>
+              The site is provided “as is”. We do our best to keep it accurate and available, but we don’t guarantee it will be
+              error-free or always online. To the extent the law allows, Aicadmia isn’t liable for losses resulting from your use
+              of the site or its content.
+            </p>
+          ),
+        },
+        {
+          title: 'Changes',
+          body: <p>We may update these terms. The date at the top shows the latest version.</p>,
+        },
+        {
+          title: 'Contact',
+          body: (
+            <p>
+              Questions about these terms:{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-dark underline underline-offset-2">
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          ),
+        },
+      ]}
+    />
   )
 }

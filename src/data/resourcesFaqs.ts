@@ -121,7 +121,7 @@ export const faqs: FAQ[] = [
     id: '3',
     question: 'Are the courses completely free?',
     answer:
-      'Yes. All courses listed on this platform are free. Downloadable resources and ebooks may include both free and premium options.',
+      'Yes. All courses, the 30-day series and all eight ebooks are free. The site is supported by a small ad, shown only if you allow it in the cookie settings.',
     category: 'Courses',
   },
   {
@@ -149,7 +149,7 @@ export const faqs: FAQ[] = [
     id: '7',
     question: 'Will I get certificates for completing courses?',
     answer:
-      'Not currently. The focus is practical learning, but completion badges or certificates may be added later.',
+      'Yes. When you pass every module quiz in a course, you can download a certificate of completion with your name, the course and the date. It confirms you completed the course on Aicadmia; it isn’t an accredited qualification.',
     category: 'Courses',
   },
   {

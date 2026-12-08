@@ -8,6 +8,7 @@ const contactMethods = [
     icon: Mail,
     title: 'Email',
     description: 'For general questions, or ebook support.',
+    value: 'aicadmia.a@gmail.com',
     color: 'text-purple-400',
     bg: 'bg-purple-500/10',
     border: 'border-purple-500/20',
@@ -115,7 +116,13 @@ export default function ContactPage() {
                 </p>
 
                 <p className={`text-sm font-medium ${method.color}`}>
-                  {method.value}
+                  {method.value?.includes('@') ? (
+                    <a href={`mailto:${method.value}`} className="underline underline-offset-2 hover:text-accent">
+                      {method.value}
+                    </a>
+                  ) : (
+                    method.value
+                  )}
                 </p>
               </motion.div>
             ))}

@@ -18,6 +18,7 @@ const staticRoutes = [
   '/faq',
   '/privacy-policy',
   '/terms',
+  '/cookie-policy',
 ];
 
 function extractSlugs(filePath) {
